@@ -1,0 +1,168 @@
+.prose {
+  color: inherit;
+  line-height: 1.72;
+}
+
+.prose > *:first-child {
+  margin-top: 0;
+}
+
+.prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  margin: 1.4em 0 0.5em;
+  color: var(--text-primary);
+  font-family: "Bahnschrift", "Aptos", sans-serif;
+  line-height: 1.1;
+}
+
+.prose h1 {
+  font-size: clamp(2rem, 3vw, 2.5rem);
+}
+
+.prose h2 {
+  font-size: 1.55rem;
+}
+
+.prose h3 {
+  font-size: 1.2rem;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose table,
+.prose pre {
+  margin: 0 0 1rem;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.35rem;
+}
+
+.prose li + li {
+  margin-top: 0.35rem;
+}
+
+.prose a {
+  color: var(--accent);
+  text-decoration-thickness: 1.5px;
+}
+
+.prose strong {
+  color: var(--text-primary);
+}
+
+.prose hr {
+  height: 1px;
+  margin: 1.5rem 0;
+  border: 0;
+  background: var(--surface-border);
+}
+
+.prose blockquote {
+  padding: 0.9rem 1rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 16px 16px 0;
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+}
+
+.prose code {
+  padding: 0.18rem 0.4rem;
+  border-radius: 0.5rem;
+  background: rgba(27, 108, 183, 0.1);
+  color: var(--accent-strong);
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 0.9em;
+}
+
+.prose pre {
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 18px;
+  background: var(--editor-background);
+}
+
+.prose pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border: 1px solid var(--surface-border);
+  border-radius: 18px;
+}
+
+.prose th,
+.prose td {
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid var(--surface-border);
+  text-align: left;
+}
+
+.prose th {
+  background: var(--surface-subtle);
+}
+
+.prose tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose input[type="checkbox"] {
+  margin-right: 0.55rem;
+}
+
+.mermaid-card {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 18px;
+  background: var(--surface-subtle);
+}
+
+.mermaid-card.is-error {
+  border-color: rgba(179, 32, 32, 0.22);
+  background: rgba(179, 32, 32, 0.08);
+}
+
+.mermaid-card figcaption {
+  margin-bottom: 0.5rem;
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.mermaid-card-status {
+  margin: 0 0 0.9rem;
+  color: var(--text-muted);
+}
+
+.mermaid-diagram-shell {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.mermaid-diagram-shell svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.mermaid-source {
+  margin: 0;
+}

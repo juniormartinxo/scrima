@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "Permissoes basicas da janela principal do Babu.",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:default", "fs:default"]
+}

@@ -1,0 +1,19 @@
+{
+    "piny.project_settings": {
+        "open-pages": [
+            "pinyfakepage.html"
+        ],
+        "tw-external-config": {
+            "external_source_url": "src/app/styles/index.css"
+        },
+        "source-folders": null,
+        "preview-url": "http://localhost:1420",
+        "ai-project-brief": null,
+        "app-routes": {
+            "routes": [
+                "/"
+            ],
+            "current_route": "/"
+        }
+    }
+}

@@ -1,0 +1,9 @@
+/*
+ * globals.css — migrated to Tailwind CSS v4
+ *
+ * All styles previously here have been moved to:
+ *   - src/app/styles/index.css  (@layer base, @layer components, Monaco overrides)
+ *   - Component JSX files       (Tailwind utility classes)
+ *
+ * This file is no longer imported. It is kept as a tombstone.
+ */

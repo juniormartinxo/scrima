@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./prose.css";
+
+/* ─── Design-token bridge ────────────────────────────────────────────────────
+   Maps the CSS custom properties defined in tokens.css to Tailwind utilities.
+   "inline" keeps them as live var() references so light/dark switching works.
+   ─────────────────────────────────────────────────────────────────────────── */
+@theme inline {
+  /* Typography */
+  --font-sans: "Aptos", "Segoe UI", sans-serif;
+  --font-display: "Bahnschrift", "Aptos", sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", monospace;
+
+  /* Text */
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-text-soft: var(--text-soft);
+
+  /* Surfaces */
+  --color-surface: var(--surface-base);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-solid: var(--surface-strong);
+  --color-border: var(--surface-border);
+  --color-border-strong: var(--surface-border-strong);
+
+  /* Brand / status */
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  /* Editor / preview */
+  --color-editor-bg: var(--editor-background);
+  --color-preview-bg: var(--preview-background);
+}
+
+/* ─── Base layer ─────────────────────────────────────────────────────────────
+   Tailwind Preflight covers box-sizing, font-inherit on form elements, etc.
+   We only add what Preflight does not cover for this app.
+   ─────────────────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    font-family: var(--font-sans, "Aptos", "Segoe UI", sans-serif);
+    background: var(--app-background);
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    color: var(--text-primary);
+    background: var(--app-background);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  button:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+    opacity: 0.72;
+  }
+
+  kbd {
+    font-family: "Consolas", "Courier New", monospace;
+  }
+}
+
+/* ─── Component classes ──────────────────────────────────────────────────────
+   Used in more than one component — defined here to avoid repetition.
+   ─────────────────────────────────────────────────────────────────────────── */
+@layer components {
+  /* Pill button shared by toolbar and dialog */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--surface-border);
+    border-radius: 9999px;
+    background: var(--surface-subtle);
+    color: var(--text-primary);
+    box-shadow: var(--panel-shadow);
+    cursor: pointer;
+    transition:
+      transform 140ms ease,
+      border-color 140ms ease,
+      background 140ms ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--surface-border-strong);
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.72;
+  }
+
+  /* Size variants */
+  .btn-md {
+    padding: 11px 14px;
+  }
+
+  .btn-sm {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+
+  /* Colour variants */
+  .btn-accent {
+    background: var(--accent-soft);
+    border-color: rgba(27, 108, 183, 0.24);
+  }
+
+  .btn-warning {
+    background: rgba(179, 93, 24, 0.12);
+    border-color: rgba(179, 93, 24, 0.22);
+    color: var(--warning);
+  }
+}
+
+/* ─── Monaco overrides ───────────────────────────────────────────────────────
+   Kept outside @layer so specificity wins against Monaco's own inline styles.
+   ─────────────────────────────────────────────────────────────────────────── */
+.editor-shell .monaco-editor,
+.editor-shell .monaco-editor-background,
+.editor-shell .margin {
+  background: var(--editor-background) !important;
+}

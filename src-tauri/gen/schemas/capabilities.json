@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Permissoes basicas da janela principal do Babu.","local":true,"windows":["main"],"permissions":["core:default","dialog:default","fs:default"]}}
